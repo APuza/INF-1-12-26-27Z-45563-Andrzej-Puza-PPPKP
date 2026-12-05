@@ -1,16 +1,24 @@
 def sign(value):
     # Return -1, 0, or 1 based on value.
-    pass
+    if value < 0:
+        return -1
+    elif value > 0:
+        return 1
+    else:
+        return 0
+
 
 
 def absolute_value(value):
     # Return value without its sign.
-    pass
+        return abs(value)
 
 
 def max_of_two(a, b):
     # Return the larger value.
-    pass
+    return max(a, b)
+    return min(a, b)
+
 
 
 def grade(score):
@@ -19,7 +27,16 @@ def grade(score):
     # Return C for scores of 70 or more.
     # Return D for scores of 60 or more.
     # Return F for lower scores.
-    pass
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    elif score >= 60:
+        return "D"
+    else:
+        return "F"
 
 
 def fizz_buzz(value):
@@ -27,34 +44,69 @@ def fizz_buzz(value):
     # Return Fizz for multiples of 3.
     # Return Buzz for multiples of 5.
     # Return the value otherwise.
-    pass
+    if value % 3 == 0 and value % 5 == 0:
+        return "FizzBuzz"
+    elif value % 3 == 0:
+        return "Fizz"
+    elif value % 5 ==0:
+        return "Buzz"
+    else:
+        return value
 
 
 def classify_temperature(temperature):
     # Return cold below 15, warm from 15 to below 25, hot from 25 up.
-    pass
+    if temperature < 15:
+        return "cold"
+    elif temperature > 24:
+        return "hot"
+    else:
+        return "warm"
 
 
 def clamp_to_limit(value, limit):
     # If value is greater than limit, replace it with limit. Return value.
     # A single if without else - nothing happens when the condition is False.
-    pass
+    if value > limit:
+        value = limit
+    return value
+    
 
 
 def is_leap_year(year):
     # Return True for years divisible by 4, except years divisible by 100 that are not divisible by 400.
     # Use one condition combining and/or/not.
-    pass
+    if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):
+        return True
+    else:
+        return False
 
 
 def ticket_price(age, is_student):
     # Return 5 for age below 18. Otherwise check is_student inside that branch (nested if):
     # return 10 for students and 20 for everyone else.
-    pass
+    if age < 18:
+        return 5
+    else:
+        if is_student:
+            return 10
+        else:
+            return 20
 
 
 def http_status(code):
     # Use match/case: 200 -> "OK", 404 -> "Not Found", 500 | 502 | 503 -> "Server Error",
     # any other code from 400 to 499 -> "Client Error" (a case with a guard: case c if ...),
     # anything else -> "Unknown" (the wildcard case _).
-    pass
+    match code:
+        case 200:
+            return "OK"
+        case 404:
+            return "Not Found"
+        case 500 | 502 | 503:
+            return "Server Error"
+        case c if 400 <= c <= 499:
+            return "Client Error"
+        case _:
+            return "Unknown"
+
