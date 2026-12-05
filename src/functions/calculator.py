@@ -1,5 +1,6 @@
 def add(a: float, b: float) -> float:
     # Use `+` operator.
+
     return a + b
 
 
