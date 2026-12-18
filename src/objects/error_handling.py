@@ -11,17 +11,20 @@ class InsufficientFundsError(ValueError):
 class BankAccount:
     def __init__(self, balance=0):
         # Save the balance in the account.
-        pass
+        self.balance = balance
 
     def get_balance(self):
         # Return the current balance.
-        pass
+        return self.balance
 
     def deposit(self, amount):
         # Raise InvalidAmountError if amount is not positive.
 
         # Add amount to the balance.
-        pass
+        if amount <= 0:
+            raise InvalidAmountError 
+        else:
+            self.balance += amount
 
     def withdraw(self, amount):
         # Raise InvalidAmountError if amount is not positive.
@@ -29,4 +32,9 @@ class BankAccount:
         # Raise InsufficientFundsError if amount is greater than the balance.
 
         # Subtract amount from the balance.
-        pass
+        if amount <= 0:
+            raise InvalidAmountError
+        elif amount > self.balance:
+            raise InsufficientFundsError
+        else:
+            self.balance -= amount
